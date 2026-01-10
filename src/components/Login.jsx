@@ -1,5 +1,9 @@
 import { useState } from "react";
 import axios from "axios";
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/userSlice";
+import {useNavigate} from "react-router-dom"
+import { BASE_URL } from "../utils/constants";
 
 const Login = () => {
     const [emailId, setEmailId] = useState("sahil@gmail.com");
@@ -44,14 +48,22 @@ const Login = () => {
         // still no working WHY ??
         // bcz axios ni request sathe haji ek configuartion lakhu pade withcredentials : true
 
-        
+    const dispatch = useDispatch()        
+    const navigate = useNavigate()
     const handleLogin = async() => {
         try
         {
-            const res= await axios.post("http://localhost:7777/login", {
+            const res= await axios.post(BASE_URL+"/login", {
                 emailId,
                 password
-            }, {withCredentials: true }) // now everythign works good , see have tame login akrsho then tame cookie joi eksho !!!!, comment this to get feel 
+            },
+            {
+                withCredentials: true 
+            }) // now everythign works good , see have tame login akrsho then tame cookie joi eksho !!!!, comment this to get feel 
+
+            // usedispacthc hook to add daat to your redux store
+            dispatch(addUser(res.data.user))
+            return navigate("/")
         }
         catch(err) {
             console.log(err);
