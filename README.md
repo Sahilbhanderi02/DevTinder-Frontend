@@ -1,10 +1,5 @@
-// insatll axios 
-// insatll ocrs in backedn ===> add the middleware to app then congifugre akro orign and credentials true
-// whenever youre making api call so pass axios withcredentials true !!!
-// baki cookie nai male tya sudhi alag nu kai nai kari eko browser mathi 
 
-
-add redux tooklit to the project
-npm install @reduxjs/toolkit react-redux   (aa 2 package install faro frontedn ma )
-
-utils folder banavyu create appstore ===> provider ===> cteateslice ==> addrecuer to store 
+problems 
+ refresh karsho then automcatically logout thay jaso !!
+  see token toy ray gayu hase browser ma 
+  why i am getting logged out , when you refresh then your redux store refreash but token is still there solution in body compoennt 

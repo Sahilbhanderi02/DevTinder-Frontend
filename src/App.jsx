@@ -9,15 +9,10 @@ import Feed from "./components/Feed"
 
 function App() {
 
-  // daisy UI !!! compatible wiht tailwind , gives you all built int tailwind css components 
-  // BAAP CHE 
-  // note badhu index.css ma lakho @import tailwind and @plugin daisyui
   
   return (
     <>
     <Provider store={appStore}>    
-      {/* this is central store , store can conist of slcies , and there can be different types of slices  */}
-      {/*  pachi userSlcie banavo utils ma  */}
       <BrowserRouter basename="/">
         <Routes>
           <Route path="/" element={<Body/>}>
