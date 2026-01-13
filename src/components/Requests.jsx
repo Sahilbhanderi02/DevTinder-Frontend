@@ -28,7 +28,7 @@ const Requests = () => {
         withCredentials: true,
       });
       dispatch(addRequests(requests.data.connectionRequests));
-      // dispatch(addRequests(requests.data.connectionRequests));
+      // dispatch(addRequests(res.data.data));  // sir e avu kai lakhyu hatu 
       //   console.log(requests.data.connectionRequests);
     } catch (error) {
       console.log(error);
